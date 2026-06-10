@@ -19,6 +19,7 @@
 
   <body>
     <header style="background-color: #f8f9fa; padding: 10px; display: flex; justify-content: space-between; align-items: center;">
+
       <div>
         <%= link_to "宿泊予約アプリ", root_path, style: "font-size: 20px; font-weight: bold; text-decoration: none;" %>
       </div>
@@ -26,14 +27,16 @@
       <nav>
         <% if logged_in? %>
           <span><%= current_user.name %> さん</span>
-          <span style="margin-left: 10px;">▼</span>
+          <%= link_to "施設登録", new_room_path, style: "margin-left: 15px;" %>
           <%= link_to "ログアウト", logout_path, data: { "turbo-method": :delete }, style: "margin-left: 15px;" %>
         <% else %>
           <%= link_to "ログイン", login_path, style: "margin-right: 10px;" %>
           <%= link_to "新規登録", new_user_path %>
         <% end %>
       </nav>
+
     </header>
+
     <% flash.each do |name, msg| %>
       <div style="background-color: #d4edda; color: #155724; padding: 10px; margin: 10px 0;">
         <%= msg %>

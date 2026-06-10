@@ -1,0 +1,29 @@
+<h2>施設新規登録</h2>
+
+<%= form_with model: @room, local: true do |f| %>
+  <div>
+    <%= f.label :title, "施設名（必須）" %><br>
+    <%= f.text_field :title, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :content, "施設詳細（必須）" %><br>
+    <%= f.text_area :content, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :price, "宿泊料金 / 日（必須・1円以上）" %><br>
+    <%= f.number_field :price, min: 1, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :address, "住所（必須）" %><br>
+    <%= f.text_field :address, required: true %>
+  </div>
+
+  <div>
+    <%= f.submit "施設を登録する" %>
+  </div>
+<% end %>
+
+<p><%= link_to "施設一覧に戻る", rooms_path %></p>
