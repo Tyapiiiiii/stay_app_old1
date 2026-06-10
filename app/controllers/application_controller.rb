@@ -1,6 +1,6 @@
 class ApplicationController < ActionController::Base
   # ビュー（HTMLファイル）側でもこのメソッドを使えるようにする1行
-  helper_method :current_user
+  helper_method :current_user, :logged_in?
 
   private
 
