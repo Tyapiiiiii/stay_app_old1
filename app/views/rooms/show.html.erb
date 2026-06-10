@@ -1,0 +1,13 @@
+<h2>施設詳細</h2>
+
+<div style="border: 1px solid #ccc; padding: 20px; border-radius: 5px; max-width: 600px;">
+  <p><strong>施設画像:</strong><br>[イメージ画像]</p>
+  <h3><%= @room.title %></h3>
+  <p><strong>紹介文:</strong><br><%= @room.content %></p>
+  <p><strong>宿泊料金:</strong> ¥<%= @room.price.to_s(:delimited) %> / 日</p>
+  <p><strong>住所:</strong> <%= @room.address %></p>
+</div>
+
+<div style="margin-top: 20px;">
+  <%= link_to "前のページに戻る", :back %>
+</div>

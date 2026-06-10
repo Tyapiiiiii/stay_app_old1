@@ -1,2 +1,24 @@
-<h1>Rooms#index</h1>
-<p>Find me in app/views/rooms/index.html.erb</p>
+<h2>登録済み施設一覧</h2>
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+  <thead>
+    <tr>
+      <th>施設画像</th>
+      <th>施設名</th>
+      <th>施設詳細</th>
+      <th>宿泊料金 / 日</th>
+      <th>作成日</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @rooms.each do |room| %>
+      <tr>
+        <td>[イメージ画像]</td>
+        <td><%= link_to room.title, room_path(room) %></td>
+        <td><%= room.content %></td>
+        <td><%= room.price.to_s(:delimited) %></td>
+        <td><%= room.created_at.strftime('%Y/%m/%d') %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
