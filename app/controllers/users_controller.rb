@@ -22,6 +22,7 @@ class UsersController < ApplicationController
   private
 
   # 仕様書の必須項目（名前、メール、パスワード、確認用パスワード）を許可
-  params.require(:user).permit(:name, :email, :password, :password_confirmation)
- end
+  def user_params
+    params.require(:user).permit(:name, :email, :password, :password_confirmation)
+  end
 end
