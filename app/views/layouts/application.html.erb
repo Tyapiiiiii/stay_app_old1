@@ -27,8 +27,9 @@
         <% if logged_in? %>
           <span><%= current_user.name %> さん</span>
           <span style="margin-left: 10px;">▼</span>
+          <%= link_to "ログアウト", logout_path, data: { "turbo-method": :delete }, style: "margin-left: 15px;" %>
         <% else %>
-          <%= link_to "ログイン", "#", style: "margin-right: 10px;" %>
+          <%= link_to "ログイン", login_path, style: "margin-right: 10px;" %>
           <%= link_to "新規登録", new_user_path %>
         <% end %>
       </nav>

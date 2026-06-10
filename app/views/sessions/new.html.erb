@@ -1,0 +1,25 @@
+<h2>ログイン</h2>
+
+<% if flash[:alert] %>
+  <div style="background-color: #f8d7da; color: #721c24; padding: 10px; margin-bottom: 10px;">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<%= form_with scope: :session, url: login_path, local: true do |f| %>
+  <div>
+    <%= f.label :email, "メールアドレス" %><br>
+    <%= f.email_field :email, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :password, "パスワード" %><br>
+    <%= f.password_field :password, required: true %>
+  </div>
+
+  <div>
+    <%= f.submit "ログイン" %>
+  </div>
+<% end %>
+
+<p><%= link_to "新規登録はこちら", new_user_path %></p>
