@@ -1,9 +1,8 @@
 class ReservationsController < ApplicationController
-    before_action :current_userが空なら、session情報をもとにデータベースからユーザーを探して代入する
+  before_action :current_user # 👈 ここをスッキリこれだけにします！
 
-    # 確認画面を表示するアクション
     def confirm
-      @room = Room.find(params[:room_id])
+     @room = Room.find(params[:room_id])
       @reservation = current_user.reservations.build(reservation_params)
       @reservation.room = @room
 
