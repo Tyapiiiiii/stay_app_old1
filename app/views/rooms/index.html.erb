@@ -1,6 +1,33 @@
-<h2>登録済み施設一覧</h2>
+<h2>施設を探す</h2>
 
-<table border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+<div style="background-color: #f8f9fa; padding: 15px; margin-bottom: 20px; border-radius: 5px; display: flex; gap: 20px; align-items: flex-end;">
+  
+  <%= form_with url: rooms_path, method: :get, local: true, scope: nil do |f| %>
+    <div>
+      <%= f.label :area, "エリアで探す" %><br>
+      <%= f.select :area, [["選択してください", ""], "東京", "大阪", "京都", "札幌"], { selected: params[:area] } %>
+      <%= f.submit "エリア検索" %>
+    </div>
+  <% end %>
+
+  <%= form_with url: rooms_path, method: :get, local: true, scope: nil do |f| %>
+    <div>
+      <%= f.label :keyword, "キーワードで探す" %><br>
+      <%= f.text_field :keyword, value: params[:keyword], placeholder: "施設名や紹介文など" %>
+      <%= f.submit "キーワード検索" %>
+    </div>
+  <% end %>
+
+  <div>
+    <%= link_to "クリア", rooms_path, style: "display: inline-block; padding: 5px 10px; background: #ccc; color: #000; text-decoration: none; border-radius: 3px;" %>
+  </div>
+</div>
+
+<hr>
+
+<h3>検索結果: <%= @rooms_count %> 件の施設が見つかりました</h3>
+
+<table border="1" style="border-collapse: collapse; width: 100%; text-align: left; margin-top: 10px;">
   <thead>
     <tr style="background-color: #f2f2f2;">
       <th>施設画像</th>
@@ -16,7 +43,6 @@
         <td>[イメージ画像]</td>
         <td><%= link_to room.title, room_path(room) %></td>
         <td><%= room.content %></td>
-        <!-- 💡 ここを修正しました -->
         <td>¥<%= number_with_delimiter(room.price) %></td>
         <td><%= room.created_at.strftime('%Y/%m/%d') %></td>
       </tr>

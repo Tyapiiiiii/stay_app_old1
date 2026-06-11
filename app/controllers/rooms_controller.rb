@@ -4,6 +4,16 @@ class RoomsController < ApplicationController
 
   def index
     @rooms = Room.all
+    # 【エリア検索】パラメータに area があれば、住所(address)からあいまい検索
+    if params[:area].present?
+      @rooms = @rooms.where("address LIKE ?", "%#{params[:area]}%")
+    end
+    # 【キーワード検索】パラメータに keyword があれば、施設名(title)か紹介文(content)からあいまい検索
+    if params[:keyword].present?
+      @rooms = @rooms.where("title LIKE ? OR content LIKE ?", "%#{params[:keyword]}%", "%#{params[:keyword]}%")
+    end
+    # 仕様書：検索結果ページには施設の合計件数を表示する
+    @rooms_count = @rooms.count
   end
 
   def new
