@@ -3,14 +3,14 @@ class ReservationsController < ApplicationController
 
     def confirm
      @room = Room.find(params[:room_id])
-      @reservation = current_user.reservations.build(reservation_params)
-      @reservation.room = @room
+      @reservation = current_user.reservations.build(reservation_params.merge(room_id: @room.id))
 
       if @reservation.valid?
         # 仕様書：宿泊日数を計算（チェックアウト - チェックイン）
         @days = (@reservation.end_date - @reservation.start_date).to_i
         # 仕様書：合計料金の計算（宿泊数 × 人数 × 日額料金）
         @total_price = @days * @reservation.person_count * @room.price
+        render :confirm
       else
        # バリデーションエラー（過去の日付など）があれば詳細画面に戻す
        render "rooms/show", status: :unprocessable_entity
@@ -20,8 +20,7 @@ class ReservationsController < ApplicationController
     # ② 確定ボタンを押したときにデータベースに保存するアクション
     def create
       @room = Room.find(params[:room_id])
-      @reservation = current_user.reservations.build(reservation_params)
-      @reservation.room = @room
+      @reservation = current_user.reservations.build(reservation_params.merge(room_id: @room.id))
 
       if @reservation.save
         flash[:notice] = "予約が完了しました"

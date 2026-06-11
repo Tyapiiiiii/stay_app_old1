@@ -27,7 +27,7 @@
 <% end %>
 
 <% if logged_in? %>
-  <%= form_with model: [@room, @reservation || Reservation.new], url: confirm_room_reservations_path(@room), method: :post, local: true do |f| %>
+<%= form_with model: @reservation, url: confirm_room_reservations_path(@room), method: :post, local: true do |f| %>
     <div>
       <%= f.label :start_date, "チェックイン日" %><br>
       <%= f.date_field :start_date, required: true %>
