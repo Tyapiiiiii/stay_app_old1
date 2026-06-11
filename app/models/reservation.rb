@@ -11,8 +11,8 @@ class Reservation < ApplicationRecord
   validates :person_count, numericality: { only_integer: true, greater_than_or_equal_to: 1 }
 
   # 2 & 3. 日付のカスタムバリデーション
-  validates :start_date_must_be_after_today
-  validates :end_date_must_be_after_start_date
+  validate :start_date_must_be_after_today
+  validate :end_date_must_be_after_start_date
 
   private
 
