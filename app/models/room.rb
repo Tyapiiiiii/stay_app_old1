@@ -2,6 +2,8 @@ class Room < ApplicationRecord
   # ユーザーに属するという繋がり
   belongs_to :user
 
+  has_many :reservations, dependent: :destroy
+
   # 仕様書の必須項目とバリデーション
   validates :title, presence: true
   validates :content, presence: true
